@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>เพิ่มทุน</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body onload="checkLogin(); loadEdit();">
+    
+
+<div class="container">
+  <h2>➕ เพิ่มทุนการศึกษา</h2>
+
+  <form onsubmit="addData(); return false;">
+    
+    <input type="text" id="name" placeholder="ชื่อทุน" required>
+    
+    <input type="number" id="money" placeholder="จำนวนเงิน" required>
+    
+    <input type="text" id="donor" placeholder="ผู้มอบทุน" required>
+    
+    <input type="number" id="year" placeholder="ปีที่ได้รับ" required>
+
+    <input type="text" id="student" placeholder="ชื่อผู้รับทุน">
+    
+    <select id="type" required>
+      <option value="">เลือกประเภททุน</option>
+      <option value="ต่อเนื่อง">ต่อเนื่อง</option>
+      <option value="ครั้งเดียว">ครั้งเดียว</option>
+    </select>
+    
+    <input type="text" id="pdf" placeholder="ลิงก์ PDF">
+
+    <button type="submit">💾 บันทึก</button>
+  </form>
+
+  <br>
+  <a href="home.html">⬅ กลับ</a>
+</div>
+
+<script src="js/home.js"></script>
+</body>
+</html>
+<link rel="stylesheet" href="css/add.css">

@@ -1,0 +1,320 @@
+/* นำเข้าฟอนต์ Prompt */
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Prompt', sans-serif;
+}
+
+body {
+    /* พื้นหลังแบบรูปภาพพร้อม Overlay มืดๆ ให้ตัวหนังสือเด่น */
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    min-height: 100vh;
+}
+
+/* --- Layout ส่วนหัว (ซ้าย-ขวา) --- */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    padding: 50px 5% 20px 5%;
+    flex-wrap: wrap; /* รองรับมือถือ */
+    gap: 30px;
+}
+
+.left-side {
+    flex: 1;
+    min-width: 300px;
+}
+
+.left-side h1 {
+    font-size: 2.8rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+/* --- ช่องค้นหา (Search) --- */
+.search-box {
+    position: relative;
+    max-width: 400px;
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    backdrop-filter: blur(10px);
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-box input::placeholder { color: rgba(255,255,255,0.7); }
+
+.search-box input:focus {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: #00c896;
+}
+
+/* --- ปุ่มกด (Buttons) --- */
+.top-actions .btn {
+    padding: 12px 24px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.logout { background: linear-gradient(135deg, #ff416c, #ff4b2b); color: white; }
+.add { background: linear-gradient(135deg, #11998e, #38ef7d); color: white; }
+
+.btn:hover { transform: translateY(-3px); opacity: 0.9; }
+
+/* --- Dashboard (ฝั่งขวา) --- */
+.right-side {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.dash-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    min-width: 220px;
+    text-align: right;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.dash-card p { font-size: 0.9rem; opacity: 0.8; margin-bottom: 5px; }
+.dash-card h2 { font-size: 2.2rem; font-weight: 600; }
+
+/* --- ส่วนรายการทุน --- */
+.content-body {
+    padding: 40px 5%;
+}
+
+.list-title {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+/* --- Card สไตล์แก้ว (Glassmorphism) --- */
+.card {
+    background: rgba(255, 255, 255, 0.07);
+    padding: 30px;
+    border-radius: 24px;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.card h3 {
+    color: #ffd700;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.card p {
+    color: #f0f0f0;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+/* ปุ่ม PDF ใต้ Card */
+.card a {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    background: rgba(255, 215, 0, 0.1);
+    color: #ffd700;
+    text-decoration: none;
+    border-radius: 12px;
+    border: 1px solid #ffd700;
+    font-weight: 500;
+    margin-top: auto; /* ดันไปล่างสุด */
+    transition: 0.3s;
+}
+
+.card a:hover {
+    background: #ffd700;
+    color: #1e3c72;
+}
+
+/* --- สำหรับหน้าจอมือถือ --- */
+@media (max-width: 768px) {
+    .header-container { padding-top: 30px; text-align: center; }
+    .left-side { text-align: center; }
+    .search-box { margin: 0 auto 20px auto; }
+    .right-side { align-items: center; width: 100%; }
+    .dash-card { width: 100%; text-align: center; }
+    .list-title { text-align: center; }
+}
+
+/* --- Dashboard (ฝั่งขวา) --- ปรับปรุงระยะห่าง */
+.right-side {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* เพิ่มระยะห่างระหว่างการ์ดจำนวนทุนกับรวมเงิน */
+    align-items: flex-end;
+    padding-top: 20px; /* เพิ่มระยะห่างจากขอบบนหน้าจอ */
+}
+
+.dash-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 25px 35px; /* เพิ่มพื้นที่ข้างในให้ดูโปร่งขึ้น */
+    border-radius: 24px; /* ปรับความโค้งให้มนสวยเข้ากับการ์ดล่าง */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    min-width: 240px; /* ขยายขนาดการ์ดเล็กน้อย */
+    text-align: right;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); /* เพิ่มเงาให้ดูมีมิติ */
+    transition: transform 0.3s ease;
+}
+
+/* เพิ่มลูกเล่นเมื่อเอาเมาส์วางที่ Dashboard */
+.dash-card:hover {
+    transform: translateX(-5px); /* ขยับออกมานิดนึงเวลา hover */
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.dash-card p { 
+    font-size: 1rem; /* ขยายตัวหนังสือหัวข้อ */
+    opacity: 0.9; 
+    margin-bottom: 8px; 
+    font-weight: 300;
+}
+
+.dash-card h2 { 
+    font-size: 2.5rem; /* ขยายตัวเลขให้เด่นชัด */
+    font-weight: 600;
+    color: #00c896; /* ใส่สีเน้นให้ตัวเลขดูน่าสนใจ (หรือใช้สีขาวเหมือนเดิมได้) */
+}
+
+/* ปรับ Header Container ให้มี Padding ขวาเพิ่มขึ้นเพื่อไม่ให้ชิดขอบจอเกินไป */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    padding: 60px 8% 30px 8%; /* เพิ่ม Padding ซ้าย-ขวา เป็น 8% */
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+/* ปุ่มแก้ไข (สีส้ม/เหลือง) */
+.btn-edit {
+  background: rgba(255, 193, 7, 0.2);
+  color: #ffc107;
+  border: 1px solid rgba(255, 193, 7, 0.5) !important;
+}
+
+.btn-edit:hover {
+  background: #ffc107;
+  color: #222;
+}
+
+/* ปุ่มลบ (สีแดง) */
+.btn-delete {
+  background: rgba(255, 77, 77, 0.2);
+  color: #ff4d4d;
+  border: 1px solid rgba(255, 77, 77, 0.5) !important;
+}
+
+.btn-delete:hover {
+  background: #ff4d4d;
+  color: white;
+}
+
+/*ตัวปรับระยะจำนวนทุนกับจำนวนเงิน*/
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.dash-card {
+  padding: 20px;
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    gap: 15px;
+  }
+}
+
+/*ui ปุ่ม แก้ไขกับปุ่มลบ*/
+/* กล่องปุ่ม */
+.card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+/* ปุ่มพื้นฐาน */
+.btn-action {
+  flex: 1;
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+/* ปุ่มแก้ไข */
+.btn-action.edit {
+  border: 1px solid rgba(255, 193, 7, 0.5);
+  color: #ffc107;
+}
+
+.btn-action.edit:hover {
+  background: #ffc107;
+  color: #222;
+  transform: translateY(-2px);
+}
+
+/* ปุ่มลบ */
+.btn-action.delete {
+  border: 1px solid rgba(255, 77, 77, 0.5);
+  color: #ff4d4d;
+}
+
+.btn-action.delete:hover {
+  background: #ff4d4d;
+  color: white;
+  transform: translateY(-2px);
+}

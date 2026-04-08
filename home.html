@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- 🔥 สำคัญมาก -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ระบบทุนการศึกษา</title>
+
+  <!-- CSS ต้องอยู่ใน head -->
+  <link rel="stylesheet" href="css/home.css">
+</head>
+
+<body onload="checkLogin()">
+
+  <div class="header-container">
+    <div class="left-side">
+      <h1>📚 ระบบทุนการศึกษา</h1>
+      
+      <div class="search-box">
+        <input type="text" id="search" placeholder="ค้นหาทุน..." onkeyup="searchData()">
+        <span class="search-icon"></span>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn logout" onclick="logout()">🚪 ออกจากระบบ</button>
+        <button class="btn add" onclick="location.href='add.html'">➕ เพิ่มทุน</button>
+      </div>
+    </div>
+
+    <div class="right-side">
+      <div class="dashboard">
+        <div class="dash-card">
+          <p>📄 จำนวนทุน</p>
+          <h2 id="total">0</h2>
+        </div>
+        <div class="dash-card">
+          <p>💰 รวมเงิน</p>
+          <h2 id="sum">0</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+
+  <div class="content-body">
+    <h2 class="list-title">📋 รายการทุน</h2>
+    <div id="list" class="grid"></div>
+  </div>
+ 
+  <!-- JS ควรอยู่ล่างสุด -->
+  <script src="js/home.js"></script>
+
+</body>
+</html>
